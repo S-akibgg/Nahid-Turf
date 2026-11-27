@@ -1,0 +1,78 @@
+.cardShuffle {
+  --card-active-color: #5B3FD6;
+  --card-inactive-color: #9CA3B0;
+  --star-active: #FFA800;
+  --star-inactive: #D5D9E2;
+  --bg-circle: #E8E9F0;
+  --size: 150px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--bg-circle);
+  isolation: isolate;
+}
+
+.shuffleCard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30%;
+  aspect-ratio: 45 / 70;
+  border-radius: 18% / 11.5%;
+  overflow: hidden;
+  transform-origin: center 85%;
+  transition: transform 300ms cubic-bezier(.34, 1.56, .64, 1), opacity 300ms ease;
+  will-change: transform, opacity;
+}
+.shuffleCard.slot-left { z-index: 1; transform: translate(-112%, -48%) rotate(-8deg) scale(.95); }
+.shuffleCard.slot-center { z-index: 3; transform: translate(-50%, -53%) rotate(0) scale(1.04); }
+.shuffleCard.slot-right { z-index: 2; transform: translate(12%, -48%) rotate(8deg) scale(.95); }
+
+.cardFace { position: absolute; inset: 0; border-radius: inherit; }
+.cardFaceInactive { background: var(--card-inactive-color); opacity: 1; transition: opacity 300ms ease; }
+.cardFaceActive { background: var(--card-active-color); opacity: 0; transition: opacity 300ms ease; }
+.slot-center .cardFaceInactive { opacity: 0; }
+.slot-center .cardFaceActive { opacity: 1; }
+
+.cardBadge {
+  position: absolute;
+  z-index: 1;
+  top: 12%;
+  left: 50%;
+  width: 38%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateX(-50%);
+}
+.cardBadge svg { width: 68%; height: 68%; overflow: visible; }
+.cardBadge path { fill: var(--star-inactive); transition: fill 300ms ease; }
+.slot-center .cardBadge path { fill: var(--star-active); }
+
+.cardLabel {
+  position: absolute;
+  z-index: 1;
+  left: 17%;
+  right: 17%;
+  bottom: 12%;
+  height: 17%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4%;
+  padding: 0 12%;
+  border-radius: 13% / 32%;
+  background: #fff;
+}
+.cardLabel i { display: block; height: 8%; border-radius: 99px; background: #d7d8e0; }
+.cardLabel i:last-child { width: 68%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shuffleCard, .cardFaceInactive, .cardFaceActive, .cardBadge path { transition: none; }
+  .shuffleCard { will-change: auto; }
+}

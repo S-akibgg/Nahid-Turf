@@ -1,0 +1,27 @@
+# Dependencies (install with npm, never commit)
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files / secrets
+.env
+.env.*
+!.env.example
+
+# Databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

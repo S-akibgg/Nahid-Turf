@@ -1,0 +1,22 @@
+/* Home page picture shuffle: frame, loading bar and the gentle shaking loop */
+.artBox { position: relative; z-index: 1; width: 100%; min-width: 0; }
+.artFrame { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 12px 40px rgba(0,0,0,.5); background: var(--color-teal-deep); animation: artShake 2.6s ease-in-out infinite; }
+.artFrame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; opacity: 0; transition: opacity .6s ease; }
+.artFrame img.on { opacity: 1; }
+.shuffleBar { height: 5px; margin-top: 12px; border-radius: 99px; background: rgba(255,255,255,.25); overflow: hidden; }
+.shuffleBar span { display: block; width: 100%; height: 100%; background: var(--color-teal-light); transform-origin: left center; transform: scaleX(0); animation: artFill 3s linear forwards; }
+@keyframes artFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* normal, gentle shake: a small wiggle that repeats forever */
+@keyframes artShake {
+  0%, 100% { transform: rotate(2deg) translate(0, 0); }
+  20% { transform: rotate(0.6deg) translate(-3px, 1px); }
+  40% { transform: rotate(3.4deg) translate(3px, -2px); }
+  60% { transform: rotate(1deg) translate(-2px, -1px); }
+  80% { transform: rotate(3deg) translate(2px, 2px); }
+}
+.artBox:hover .artFrame, .artBox:hover .shuffleBar span { animation-play-state: paused; }
+@media (min-width: 640px) {
+  .artFrame { aspect-ratio: 3 / 4; }
+  .artFrame img { object-position: 50% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .artFrame { animation: none; transform: rotate(2deg); } }

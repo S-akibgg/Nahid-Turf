@@ -1,0 +1,79 @@
+.heroCardShuffle { outline: none; }
+.heroCardShuffle:focus-visible { outline: 3px solid var(--color-teal-light); outline-offset: -5px; }
+.heroCardShuffle__hoverArea { position: absolute; inset: 0 0 30%; z-index: 0; pointer-events: auto; }
+.heroCardShuffle__background { position: absolute; inset: -34px; z-index: 0; overflow: hidden; pointer-events: none; }
+.heroCardShuffle__background img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(30px) brightness(.45); transform: scale(1.14); }
+.heroCardShuffle__shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.36) 46%, rgba(0,0,0,.08) 70%, rgba(0,0,0,0) 100%); pointer-events: none; }
+.heroCardShuffle__card {
+  position: absolute;
+  top: 5%;
+  z-index: 2;
+  display: block;
+  width: 60%;
+  max-height: 66%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 18px;
+  background: #25272d;
+  box-shadow: 0 14px 36px rgba(0,0,0,.32);
+  color: inherit;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+  transform-origin: center center;
+  will-change: transform;
+}
+.heroCardShuffle__card:active { cursor: grabbing; }
+.heroCardShuffle__card img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.heroCardShuffle__card:not(.isActive) { cursor: pointer; }
+.heroCardShuffle__card:focus-visible { outline: 3px solid var(--color-teal-light); outline-offset: -4px; }
+.heroCardShuffle__dots {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 31%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.heroCardShuffle__dots button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.heroCardShuffle__dots button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.72);
+  box-shadow: 0 1px 5px rgba(0,0,0,.25);
+  transition: width .2s ease, background-color .2s ease;
+}
+.heroCardShuffle__dots button.isActive::before { width: 22px; background: #fff; }
+.heroCardShuffle__dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 1023px) {
+  .heroCardShuffle__card { left: 10% !important; width: 80%; }
+  .heroCardShuffle__card.isFar { visibility: hidden; }
+  .heroCardShuffle__dots { bottom: 31%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroCardShuffle__card { will-change: auto; }
+  .heroCardShuffle__dots button { transition: none; }
+}

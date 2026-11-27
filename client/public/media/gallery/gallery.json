@@ -1,0 +1,112 @@
+{
+  "photos/night-kickoff.jpg": {
+    "title": "Night Kick-off",
+    "caption": "Opening whistle under the floodlights.",
+    "categories": [
+      "Photos",
+      "Night Matches"
+    ],
+    "order": 1
+  },
+  "photos/legends-frame.jpg": {
+    "title": "Legends on the Pitch",
+    "caption": "A matchday moment worth framing.",
+    "categories": [
+      "Photos",
+      "Night Matches"
+    ],
+    "order": 2
+  },
+  "photos/stadium-lights.svg": {
+    "title": "Stadium at Night",
+    "caption": "Bright lights and a pitch ready for play.",
+    "categories": [
+      "Photos",
+      "Night Matches",
+      "Turf & Gear"
+    ],
+    "order": 3
+  },
+  "photos/pitch-layout.svg": {
+    "title": "Pitch & Markings",
+    "caption": "Clean lines and a true playing surface.",
+    "categories": [
+      "Photos",
+      "Turf & Gear"
+    ],
+    "order": 4
+  },
+  "photos/training-prep.svg": {
+    "title": "Training Prep",
+    "caption": "Set up and ready before the first drill.",
+    "categories": [
+      "Photos",
+      "Turf & Gear"
+    ],
+    "order": 5
+  },
+  "photos/team-huddle.svg": {
+    "title": "Team Huddle",
+    "caption": "Quick tactics before the match starts.",
+    "categories": [
+      "Photos",
+      "Night Matches"
+    ],
+    "order": 6
+  },
+  "photos/gear-check.svg": {
+    "title": "Gear Check",
+    "caption": "Boots, ball, and everything in place.",
+    "categories": [
+      "Photos",
+      "Turf & Gear"
+    ],
+    "order": 7
+  },
+  "photos/matchday-frame.svg": {
+    "title": "Matchday Frame",
+    "caption": "Another evening of football at Nahid Turf.",
+    "categories": [
+      "Photos",
+      "Night Matches"
+    ],
+    "order": 8
+  },
+  "videos/broll-highlight.mp4": {
+    "title": "Turf B-Roll Highlight",
+    "caption": "A quick look around the ground in motion.",
+    "categories": [
+      "Videos",
+      "Night Matches"
+    ],
+    "order": 9
+  },
+  "videos/pitch-highlight.mp4": {
+    "title": "Match Highlights Reel",
+    "caption": "Atmosphere, pace, and late-night football energy.",
+    "categories": [
+      "Videos",
+      "Night Matches",
+      "Turf & Gear"
+    ],
+    "order": 10
+  },
+  "videos/messi1.mp4": {
+    "title": "Messi — World Cup Glory",
+    "caption": "A World Cup moment with the trophy.",
+    "categories": [
+      "Videos"
+    ],
+    "thumbnail": "videos/messi1.jpg",
+    "order": 11
+  },
+  "videos/messi2.mp4": {
+    "title": "Messi — Barcelona Moments",
+    "caption": "A night in the Blaugrana kit.",
+    "categories": [
+      "Videos"
+    ],
+    "thumbnail": "videos/messi2.jpg",
+    "order": 12
+  }
+}

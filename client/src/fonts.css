@@ -1,0 +1,58 @@
+/* =====================================================================
+   FONT SETTINGS: edit only this file to change the fonts of the whole site
+   ===================================================================== */
+
+/* 1) YOUR OWN FONT FILES
+   Put the files in  client/public/fonts/  and make the names match below.
+   One file is enough. It is used for every weight (the browser fakes bold when needed).
+   (If the file is missing, the site quietly uses the next font in the lists further down.) */
+@font-face {
+  font-family: 'MyFont';
+  src: url('./assets/fonts/MyFont.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Optional: if you also designed a real bold version, delete the "font-weight: 100 900" line above,
+   set it to 400, and add this second block:
+@font-face {
+  font-family: 'MyFont';
+  src: url('/fonts/MyFont-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* 2) WHICH FONT GOES WHERE
+   The first name in each list is used if it exists, otherwise the next one, and so on.
+   - display = titles, big headings, the "GOAL!" screen, the TurfBook name
+   - body    = everything else (text, buttons, forms, tables)
+   Plus Jakarta Sans, Inter and Hind Siliguri are free Google Fonts loaded in index.html. */
+:root {
+  --font-display: 'Plus Jakarta Sans', 'MyFont', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Inter', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-owner: 'Fraunces', Georgia, 'Times New Roman', serif;          /* owner names + section title */
+  --font-owner-bio: 'Cormorant Garamond', Georgia, serif;               /* owner description text */
+  --display-letter-spacing: 0.2px;   /* subtle tracking for Plus Jakarta Sans headings */
+  --display-weight: 700;             /* use 400 if your own font already looks bold, so it is not made bolder */
+}
+
+/* 3) HOW THEY ARE APPLIED (you normally do not need to change this part) */
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button, input, select, textarea { font-family: inherit; }
+button { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.1px; }
+h1, h2, h3, h4, header > b, .goalText {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-letter-spacing);
+  font-weight: var(--display-weight);
+}
+.day b {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
